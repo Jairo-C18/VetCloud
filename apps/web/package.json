@@ -26,5 +26,10 @@
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",
     "vitest": "^3.2.4"
-  }
+  },
+  "pnpm": {
+  "onlyBuiltDependencies": [
+    "core-js"
+  ]
+}
 }
