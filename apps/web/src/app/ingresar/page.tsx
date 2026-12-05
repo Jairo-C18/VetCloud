@@ -5,11 +5,11 @@ export default function SignInPage() {
   return (
     <main className="sign-in-page">
       <section className="sign-in-card">
-        <Link className="back-link" href="/">← Volver al inicio</Link>
-        <p className="eyebrow">VETCLOUD · DEMO</p>
+        <Link className="back-link" href="/">← Volver</Link>
         <h1>Ingresa a tu clínica</h1>
-        <p>Usa el administrador de prueba configurado en Supabase para guardar pacientes reales en el entorno demo.</p>
+        <p>Introduce tu correo institucional y contraseña para acceder a la gestión de tu centro veterinario.</p>
         <SignInForm />
+        <p className="form-help">¿Primera vez? <Link href="/registrarse">Crear cuenta de clínica</Link></p>
       </section>
     </main>
   );

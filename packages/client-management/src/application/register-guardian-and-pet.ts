@@ -27,11 +27,8 @@ export const registerGuardianAndPetSchema = z.object({
 
 export type RegisterGuardianAndPetInput = z.infer<typeof registerGuardianAndPetSchema>;
 
-export interface ClientRepository {
-  existsGuardianDocument(tenantId: TenantId, documentNumber: string): Promise<boolean>;
-  existsPetMicrochip(tenantId: TenantId, microchip: string): Promise<boolean>;
-  save(guardian: Guardian, pet: Pet): Promise<void>;
-}
+export type { ClientRepository } from "./client-repository";
+import type { ClientRepository } from "./client-repository";
 
 export class RegisterGuardianAndPet {
   constructor(private readonly repository: ClientRepository, private readonly newId: () => string) {}

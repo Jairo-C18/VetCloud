@@ -1,0 +1,160 @@
+.signup-flow {
+  margin-top: 24px;
+}
+
+.signup-page:has(.signup-flow-payment) .signup-card {
+  width: min(100%, 960px);
+}
+
+.signup-steps {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  color: #788b84;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.signup-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.signup-step b {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8efec;
+  color: #667b72;
+  font-size: 12px;
+}
+
+.signup-step.is-complete,
+.signup-step.is-current {
+  color: #08684f;
+}
+
+.signup-step.is-complete b,
+.signup-step.is-current b {
+  background: #dff5ec;
+  color: #087453;
+}
+
+.signup-checkout-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.85fr) minmax(300px, 1.15fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.signup-order-summary {
+  padding: 24px;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(145deg, #0b4938, #087d5d);
+  box-shadow: 0 16px 36px rgba(6, 95, 70, 0.16);
+}
+
+.signup-order-summary .eyebrow {
+  color: #9ce8ca !important;
+}
+
+.signup-order-summary h2,
+.signup-payment-form h2 {
+  margin: 4px 0 8px;
+  color: #12342d;
+  font-size: 24px;
+}
+
+.signup-order-summary h2 {
+  color: #fff;
+}
+
+.signup-order-summary > p:not(.eyebrow) {
+  margin: 0 0 28px;
+  color: #d5efe5;
+  font-size: 14px;
+}
+
+.signup-order-line,
+.signup-order-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(220, 255, 242, 0.2);
+  color: #e8f8f2;
+  font-size: 14px;
+}
+
+.signup-order-total {
+  align-items: center;
+  margin-top: 4px;
+  color: #fff;
+  font-weight: 800;
+}
+
+.signup-order-total strong {
+  font-size: 22px;
+}
+
+.signup-order-summary > small {
+  color: #c3e8da;
+  font-size: 12px;
+}
+
+.signup-payment-form {
+  margin-top: 0;
+}
+
+.signup-payment-form > div:first-child {
+  margin-bottom: 2px;
+}
+
+.signup-payment-form > div:first-child .eyebrow {
+  margin: 0 0 5px;
+}
+
+.signup-payment-form h2 {
+  margin: 0;
+}
+
+.signup-card-fields {
+  display: grid;
+  grid-template-columns: 1fr 0.7fr;
+  gap: 12px;
+}
+
+.signup-payment-notice {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #cde9dc;
+  border-radius: 10px;
+  color: #315b4c;
+  background: #f0faf5;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.signup-back-button {
+  border: 1px solid #d5e7df !important;
+  color: #17684f !important;
+  background: #f3faf6 !important;
+}
+
+.signup-activation-form[hidden] {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .signup-page:has(.signup-flow-payment) .signup-card {
+    padding: 24px;
+  }
+
+  .signup-checkout-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -10,11 +10,13 @@ export function SignInForm() {
 
   return (
     <form className="sign-in-form" action={action}>
-      <label>Correo
-        <input name="email" type="email" autoComplete="email" required placeholder="admin@clinica.com" />
+      <label>
+        Correo Institucional
+        <input name="email" type="email" autoComplete="email" required placeholder="tu-correo@veterinaria.com" />
       </label>
-      <label>Contraseña
-        <input name="password" type="password" autoComplete="current-password" required />
+      <label>
+        Contraseña
+        <input name="password" type="password" autoComplete="current-password" required placeholder="••••••••••••" />
       </label>
       {state.status === "error" && <p className="form-message error" role="alert">{state.message}</p>}
       <button type="submit" disabled={pending}>{pending ? "Ingresando…" : "Ingresar"}</button>

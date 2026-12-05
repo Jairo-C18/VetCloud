@@ -1,49 +1,71 @@
-const phases = [
-  ["Fase 0", "Fundacional", "Seguridad, tenants, RLS y diseño base"],
-  ["Fase 1A", "Pacientes", "Tutores y mascotas: base técnica lista"],
-  ["Fase 2", "Engagement", "Portal, recordatorios, vacunas e inventario"],
-  ["Fase 3", "Escala", "Reportes, exportaciones y observabilidad"],
-];
+import Link from "next/link";
 
-export default function Home() {
-  return (
-    <main className="shell">
-      <aside className="sidebar">
-        <div className="brand"><span aria-hidden>✚</span> VetCloud</div>
-        <nav aria-label="Navegación principal">
-          <a className="active" href="#inicio">Inicio</a>
-          <a href="/demo/pacientes">Pacientes</a>
-          <a href="#fases">Hoja de ruta</a>
-          <a href="#seguridad">Seguridad</a>
-        </nav>
-      </aside>
-      <section className="content" id="inicio">
-        <header className="topbar"><span>Clínica de demostración</span><a className="button secondary" href="/ingresar">Ingresar</a></header>
-        <div className="hero">
-          <p className="eyebrow">FASE 0 · EN PROGRESO</p>
-          <h1>Una base segura para cuidar mejor.</h1>
-          <p>VetCloud organizará la atención, la agenda y la historia clínica sin mezclar los datos de cada veterinaria.</p>
-          <div className="actions"><a className="button primary" href="/ingresar">Probar inicio de sesión</a><a className="button secondary" href="#clientes">Ver avance de la fase</a></div>
+const features = [["01", "Operación centralizada", "Pacientes, tutores, agenda e historias clínicas en un mismo espacio."], ["02", "Decisiones con datos", "Métricas de atención, inventario y facturación para gestionar mejor."], ["03", "Cada clínica en su espacio", "Los equipos trabajan dentro de su clínica con accesos según su responsabilidad."]];
+const plans = [["Free", "S/ 0", "Para conocer VetCloud", ["Pacientes y tutores", "Agenda básica", "Dashboard operativo"]], ["Basic", "S/ 29", "Para consultorios pequeños", ["Todo lo de Free", "Historias clínicas", "Inventario y facturación"]], ["Pro", "S/ 69", "Para clínicas en crecimiento", ["Todo lo de Basic", "Reportes avanzados", "Soporte prioritario"]]] as const;
+export default function HomePage() {
+  return <main className="vc-public">
+    <nav className="vc-nav">
+      <Link href="/" className="vc-logo"><span className="vc-logo-mark">✚</span>Vet<em>Cloud</em></Link>
+      <div className="vc-nav-links">
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#planes">Planes</a>
+        <Link href="/ingresar">Ingresar</Link>
+        <Link className="vc-nav-cta" href="/registrarse">Crear cuenta</Link>
+      </div>
+    </nav>
+    <section className="vc-hero">
+      <div>
+        <p className="vc-kicker">GESTIÓN VETERINARIA PARA CLÍNICAS MODERNAS</p>
+        <h1>Tu clínica, más clara. <span>Tu equipo, más cerca.</span></h1>
+        <p className="vc-hero-copy">VetCloud organiza la atención veterinaria en una plataforma simple para que puedas cuidar mejor a tus pacientes y administrar tu clínica con información útil.</p>
+        <div className="vc-actions">
+          <Link className="vc-btn vc-btn-primary" href="/registrarse">Crear mi clínica</Link>
+          <a className="vc-btn vc-btn-secondary" href="#planes">Ver planes</a>
         </div>
-        <section id="fases" aria-labelledby="fases-title">
-          <div className="section-heading"><div><p className="eyebrow">DESARROLLO INCREMENTAL</p><h2 id="fases-title">Ruta de implementación</h2></div><span>Fase 1A en preparación</span></div>
-          <div className="phase-grid">
-            {phases.map(([number, title, description], index) => <article className={`card ${index < 2 ? "current" : ""}`} key={number}><p>{number}</p><h3>{title}</h3><span>{description}</span></article>)}
-          </div>
-        </section>
-        <section className="clients-progress" id="clientes" aria-labelledby="clientes-title">
-          <div><p className="eyebrow">FASE 1A · CONECTADA</p><h2 id="clientes-title">Tutores y mascotas</h2><p>La primera pieza del MVP ya está conectada a Supabase. Inicia sesión con el administrador demo para guardar datos reales y aislados por clínica.</p></div>
-          <div className="progress-grid">
-            <article><strong>Registro rápido</strong><span>Un tutor y su mascota se validan juntos, con un dato de contacto obligatorio.</span></article>
-            <article><strong>Sin duplicados</strong><span>Documento del tutor y microchip de la mascota se comprueban antes del registro.</span></article>
-            <article><strong>Datos aislados</strong><span>Las políticas RLS separan cada clínica y permiten baja lógica, no borrado físico.</span></article>
-          </div>
-        </section>
-        <section className="security" id="seguridad" aria-labelledby="security-title">
-          <div><p className="eyebrow">PRINCIPIO NO NEGOCIABLE</p><h2 id="security-title">Aislamiento real por clínica</h2><p>Las políticas de base de datos validarán el tenant y el rol incluso si una pantalla o API cometiera un error.</p></div>
-          <ul><li>RLS activado y forzado</li><li>Claims de tenant y rol en JWT</li><li>Auditoría append-only</li></ul>
-        </section>
-      </section>
-    </main>
-  );
+      </div>
+      <div className="vc-hero-panel">
+        <div className="vc-panel-top"><strong>Resumen de tu clínica</strong><span className="vc-online">Todo en orden</span></div>
+        <div className="vc-metric-grid">
+          <div className="vc-metric"><small>Pacientes activos</small><strong>248</strong></div>
+          <div className="vc-metric"><small>Citas de hoy</small><strong>18</strong></div>
+          <div className="vc-metric"><small>Atenciones del mes</small><strong>126</strong></div>
+          <div className="vc-metric"><small>Stock disponible</small><strong>94%</strong></div>
+        </div>
+        <div className="vc-bars">
+          <small>Actividad de la clínica</small>
+          <div className="vc-bar"><i style={{ width: "82%" }} /></div>
+          <div className="vc-bar"><i style={{ width: "64%" }} /></div>
+          <div className="vc-bar"><i style={{ width: "91%" }} /></div>
+        </div>
+      </div>
+    </section>
+    <section id="funcionalidades" className="vc-section">
+      <div className="vc-section-heading">
+        <p className="vc-kicker">UNA PLATAFORMA, TODA LA OPERACIÓN</p>
+        <h2>Lo esencial para trabajar con tranquilidad</h2>
+        <p>Diseñado para consultorios y clínicas veterinarias que necesitan orden, seguimiento y una experiencia más profesional.</p>
+      </div>
+      <div className="vc-features">{features.map(([number, title, text]) => <article className="vc-feature" key={number}>
+        <span className="vc-feature-icon">{number}</span><h3>{title}</h3><p>{text}</p>
+      </article>)}</div>
+    </section>
+    <section id="planes" className="vc-section">
+      <div className="vc-section-heading">
+        <p className="vc-kicker">PLANES PARA CADA ETAPA</p>
+        <h2>Empieza con el tamaño que necesitas</h2>
+        <p>Encuentra las herramientas para tu clínica y escala cuando lo necesites.</p>
+      </div>
+      <div className="vc-plans">{plans.map(([name, price, description, items], index) => <article className={`vc-plan ${index === 2 ? "featured" : ""}`} key={name}>
+        {index === 2 && <span className="vc-plan-badge">MÁS ELEGIDO</span>}
+        <h3>{name}</h3><div className="vc-price">{price}<small>/mes</small></div><p>{description}</p>
+        <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+        <Link className="vc-btn vc-btn-primary" href={`/registrarse?plan=${name.toLowerCase()}`}>Elegir plan</Link>
+      </article>)}</div>
+    </section>
+    <footer className="vc-footer">
+      <Link href="/" className="vc-logo"><span className="vc-logo-mark">✚</span>Vet<em>Cloud</em></Link>
+      <small>Gestión veterinaria para equipos que cuidan mejor.</small>
+      <small>© 2026 VetCloud · +51 947 538 078</small>
+    </footer>
+  </main>;
 }

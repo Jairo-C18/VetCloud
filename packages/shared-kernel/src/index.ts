@@ -13,3 +13,5 @@ export const asBranchId = (value: string): BranchId => value as BranchId;
 export class DomainError extends Error {
   constructor(public readonly code: string, message: string) { super(message); this.name = "DomainError"; }
 }
+
+export * from "./events";

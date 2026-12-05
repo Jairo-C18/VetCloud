@@ -1,0 +1,9 @@
+{
+  "name": "@vetcloud/appointments",
+  "private": true,
+  "version": "0.1.0",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit", "test": "vitest run" },
+  "dependencies": { "@vetcloud/shared-kernel": "workspace:*" },
+  "devDependencies": { "vitest": "^3.2.4" }
+}
